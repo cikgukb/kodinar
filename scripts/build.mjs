@@ -35,7 +35,7 @@ function meta(link, description) {
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta property="og:image" content="${escapeHtml(new URL("/assets/jaringan-koperasi.jpg", canonical).href)}">` : ""}
+  <meta property="og:image" content="${escapeHtml(new URL("/assets/muafakat.webp", canonical).href)}">` : ""}
   ${isPreview ? '<meta name="robots" content="noindex, nofollow">' : ""}`;
 }
 
@@ -79,6 +79,7 @@ function render(link) {
   const page = pages[link.path];
   const replacements = {
     META: meta(link, page?.introduction || "Koperasi Serbaguna Dinar Berhad membina jaringan kerjasama koperasi dan memperkasa anggota melalui pendidikan."),
+    BADGE: link.path === "/pendidikan-emas/" ? '<figure class="badge"><img src="/assets/dinar.jpeg" alt="Badge Dinar KODINAR"><figcaption>Badge Dinar KODINAR</figcaption></figure>' : "",
     NAV: nav(link.path),
     DESKTOP_NAV: nav(link.path, links.slice(1)),
     PREVIEW: isPreview ? '<aside class="preview-banner">Pratonton dalaman · Kandungan contoh ditandakan pada setiap bahagian.</aside>' : "",
