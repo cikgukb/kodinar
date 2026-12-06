@@ -75,9 +75,17 @@ function sample(path) {
   </section>`;
 }
 
+const coverPhotos = {
+  "/korporat/": ["komuniti", "Sukarelawan bekerjasama menyediakan barangan keperluan."],
+  "/kerjasama-koperasi/": ["perniagaan", "Perbincangan antara pengusaha tentang produk tempatan."],
+  "/pendidikan-emas/": ["emas", "Dinar emas bersama kanta pembesar."],
+};
+
 function render(link) {
   const page = pages[link.path];
+  const photo = coverPhotos[link.path];
   const replacements = {
+    COVER: photo ? `<img class="cover-photo" src="/assets/${photo[0]}.webp" alt="${escapeHtml(photo[1])}" width="750" height="500" decoding="async">` : "",
     META: meta(link, page?.introduction || "Koperasi Serbaguna Dinar Berhad membina jaringan kerjasama koperasi dan memperkasa anggota melalui pendidikan."),
     BADGE: link.path === "/pendidikan-emas/" ? '<figure class="badge"><img src="/assets/dinar.jpeg" alt="Badge Dinar KODINAR"><figcaption>Badge Dinar KODINAR</figcaption></figure>' : "",
     NAV: nav(link.path),
