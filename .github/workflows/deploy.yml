@@ -1,13 +1,17 @@
 name: Deploy ke Cloudflare
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+        env:
+          KODINAR_SITE_URL: ${{ vars.KODINAR_SITE_URL }}
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
